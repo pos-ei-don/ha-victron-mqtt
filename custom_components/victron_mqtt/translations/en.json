@@ -1075,13 +1075,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -1095,7 +1098,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "auxiliary_battery_voltage": {
@@ -1492,13 +1496,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -1512,7 +1519,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "dcdc_dc_current": {
@@ -1539,13 +1547,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -1559,7 +1570,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "dcgenset_current_phase": {
@@ -2112,13 +2124,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -2132,7 +2147,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "inverter_total_pv_yield_system": {
@@ -2298,13 +2314,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -2318,7 +2337,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "multi_total_pv_yield": {
@@ -2505,13 +2525,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -2525,7 +2548,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "solarcharger_temperature": {
@@ -2823,6 +2847,7 @@
       "system_ess_batterylife_state_sensor": {
         "name": "ESS BatteryLife state",
         "state": {
+          "disabled": "Disabled",
           "keep_batteries_charged": "'Keep batteries charged' mode enabled",
           "recharge": "Recharge, SoC dropped 5% or more below minimum SoC",
           "recharge_no_battery_life": "Recharge, SoC dropped 5% or more below minimum SoC (No BatteryLife)",
@@ -2974,13 +2999,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -2994,7 +3022,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "system_vrm_portal_mode": {
@@ -3438,13 +3467,16 @@
           "absorption": "Absorption",
           "auto_equalize": "Auto equalize / recondition",
           "battery_safe": "Battery Safe",
+          "blocked": "Blocked",
           "bulk": "Bulk",
           "discharging": "Discharging",
+          "dynamic_ess": "Dynamic ESS",
           "equalize": "Equalize",
           "external_control": "External control",
           "fault": "Fault",
           "float": "Float",
           "inverting": "Inverting",
+          "load_detect": "Load detect",
           "low_power": "Low power",
           "off": "Off",
           "passthrough": "Passthrough",
@@ -3458,7 +3490,8 @@
           "starting_up": "Starting up",
           "storage": "Storage",
           "sustain": "Sustain",
-          "sustain_alt": "Sustain alt"
+          "sustain_alt": "Sustain alt",
+          "test": "Test"
         }
       },
       "vebus_max_feed_in_power_phase": {
