@@ -1346,7 +1346,7 @@
         "name": "Mittelpunktspannung"
       },
       "battery_mid_voltage_alarm": {
-        "name": "Mittelpunktspannung",
+        "name": "Mittelpunktspannung Alarm",
         "state": {
           "alarm": "Alarm",
           "no_alarm": "Kein Alarm",
@@ -1400,7 +1400,7 @@
         "name": "Alterungszustand"
       },
       "battery_state_of_health_alarm": {
-        "name": "Alterungszustand",
+        "name": "Alterungszustand Alarm",
         "state": {
           "alarm": "Alarm",
           "no_alarm": "Kein Alarm",
@@ -1783,7 +1783,7 @@
         "name": "Laden gestartet"
       },
       "ev_charging_state": {
-        "name": "Ladezustand",
+        "name": "Ladestatus",
         "state": {
           "blocked": "Blockiert",
           "charging": "Aufladen",
