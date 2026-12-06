@@ -2,7 +2,7 @@
 
 import logging
 from collections.abc import Callable, Mapping
-from typing import Any, Literal
+from typing import Any, Literal, TypedDict
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
@@ -57,6 +57,23 @@ _LOGGER = logging.getLogger(__name__)
 TO_REDACT = {CONF_USERNAME, CONF_PASSWORD}
 
 type VictronGxConfigEntry = ConfigEntry[Hub]
+
+
+class _DeviceFields(TypedDict, total=False):
+    """Device registry fields of a Victron device.
+
+    Since Home Assistant 2026.11 DeviceInfo is a dataclass, and reading or setting
+    it like a dict is deprecated. These fields can be passed both to DeviceInfo()
+    and to async_get_or_create(), on old and new versions.
+    """
+
+    identifiers: set[tuple[str, str]]
+    manufacturer: str
+    name: str
+    model: str | None
+    serial_number: str | None
+    via_device_id: str
+
 
 NewMetricCallback = Callable[
     [VictronVenusDevice, VictronVenusMetric, dr.DeviceInfo, str], None
@@ -216,11 +233,12 @@ class Hub:
 
         _LOGGER.info("New metric received. Device: %s, Metric: %s", device, metric)
         assert hub.installation_id is not None
-        device_info = Hub._map_device_info(device, hub.installation_id)
+        via_device_id = None
         if device.parent_device is not None:
-            device_info["via_device_id"] = self._ensure_device_registered(
+            via_device_id = self._ensure_device_registered(
                 device.parent_device, hub.installation_id
             )
+        device_info = Hub._map_device_info(device, hub.installation_id, via_device_id)
         callback = self.new_metric_callbacks.get(metric.metric_kind)
         if callback is not None:
             callback(device, metric, device_info, hub.installation_id)
@@ -229,22 +247,37 @@ class Hub:
         self, device: VictronVenusDevice, installation_id: str
     ) -> str:
         """Register a device and its ancestors, returning its registry ID."""
-        device_info = Hub._map_device_info(device, installation_id)
+        via_device_id = None
         if device.parent_device is not None:
-            device_info["via_device_id"] = self._ensure_device_registered(
+            via_device_id = self._ensure_device_registered(
                 device.parent_device, installation_id
             )
-        device_entry = self._device_registry.async_get_or_create(
-            config_entry_id=self._config_entry_id,
-            **device_info,
-        )
+        # HA 2026.11 added async_get_or_create_from_info() for the DeviceInfo
+        # dataclass. The fallback keeps HA 2026.8-2026.10 working; drop it once
+        # the minimum version is 2026.11.
+        device_entry: dr.DeviceEntry
+        if hasattr(self._device_registry, "async_get_or_create_from_info"):
+            device_entry = self._device_registry.async_get_or_create_from_info(  # pyright: ignore[reportAttributeAccessIssue]
+                config_entry_id=self._config_entry_id,
+                device_info=Hub._map_device_info(
+                    device, installation_id, via_device_id
+                ),
+            )
+        else:
+            device_entry = self._device_registry.async_get_or_create(
+                config_entry_id=self._config_entry_id,
+                **Hub._device_fields(device, installation_id, via_device_id),
+            )
         return device_entry.id
 
     @staticmethod
-    def _map_device_info(
-        device: VictronVenusDevice, installation_id: str
-    ) -> dr.DeviceInfo:
-        return dr.DeviceInfo(
+    def _device_fields(
+        device: VictronVenusDevice,
+        installation_id: str,
+        via_device_id: str | None = None,
+    ) -> _DeviceFields:
+        """Return the device registry fields of a device."""
+        fields = _DeviceFields(
             identifiers={(DOMAIN, f"{installation_id}_{device.unique_id}")},
             manufacturer=(
                 device.manufacturer
@@ -254,6 +287,19 @@ class Hub:
             name=device.name,
             model=device.model,
             serial_number=device.serial_number,
+        )
+        if via_device_id is not None:
+            fields["via_device_id"] = via_device_id
+        return fields
+
+    @staticmethod
+    def _map_device_info(
+        device: VictronVenusDevice,
+        installation_id: str,
+        via_device_id: str | None = None,
+    ) -> dr.DeviceInfo:
+        return dr.DeviceInfo(
+            **Hub._device_fields(device, installation_id, via_device_id)
         )
 
     def register_new_metric_callback(

@@ -324,11 +324,34 @@ async def test_map_device_info() -> None:
 
     device_info = Hub._map_device_info(mock_device, installation_id)
 
-    assert device_info.get("identifiers") == {(DOMAIN, "12345_device_123")}
-    assert device_info.get("manufacturer") == "Victron Energy"
-    assert device_info.get("name") == "Battery Monitor"
-    assert device_info.get("model") == "BMV-712"
-    assert device_info.get("serial_number") == "HQ12345678"
+    assert device_info == dr.DeviceInfo(
+        identifiers={(DOMAIN, "12345_device_123")},
+        manufacturer="Victron Energy",
+        name="Battery Monitor",
+        model="BMV-712",
+        serial_number="HQ12345678",
+    )
+
+
+async def test_map_device_info_via_device() -> None:
+    """Test _map_device_info links the parent device by its registry id."""
+    mock_device = MagicMock(spec=VictronVenusDevice)
+    mock_device.unique_id = "battery_0"
+    mock_device.manufacturer = None
+    mock_device.name = "Battery"
+    mock_device.model = None
+    mock_device.serial_number = None
+
+    device_info = Hub._map_device_info(mock_device, "12345", "parent-registry-id")
+
+    assert device_info == dr.DeviceInfo(
+        identifiers={(DOMAIN, "12345_battery_0")},
+        manufacturer="Victron Energy",
+        name="Battery",
+        model=None,
+        serial_number=None,
+        via_device_id="parent-registry-id",
+    )
 
 
 async def test_map_device_info_no_manufacturer() -> None:
@@ -343,15 +366,16 @@ async def test_map_device_info_no_manufacturer() -> None:
 
     installation_id = "12345"
 
-    device_info = Hub._map_device_info(mock_device, installation_id)
+    fields = Hub._device_fields(mock_device, installation_id)
 
-    assert device_info.get("manufacturer") == "Victron Energy"
-    assert (
-        device_info.get("name") == "Unknown Device"
-    )  # device_id == "0" uses name only
+    assert fields["manufacturer"] == "Victron Energy"
+    assert fields["name"] == "Unknown Device"  # device_id == "0" uses name only
+    assert "via_device_id" not in fields
 
 
-async def test_device_via_device_links(hass: HomeAssistant, init_integration) -> None:
+async def test_device_via_device_links(
+    hass: HomeAssistant, init_integration, caplog: pytest.LogCaptureFixture
+) -> None:
     """Test a child device links to its missing parent via via_device_id."""
     victron_hub, mock_config_entry = init_integration
 
@@ -375,6 +399,8 @@ async def test_device_via_device_links(hass: HomeAssistant, init_integration) ->
     assert system_device.via_device_id is None
     assert battery_device is not None
     assert battery_device.via_device_id == system_device.id
+    # DeviceInfo is a dataclass since HA 2026.11; dict-style use is deprecated
+    assert "device infos are dataclasses" not in caplog.text
 
 
 async def test_unregister_add_entities_callback(
