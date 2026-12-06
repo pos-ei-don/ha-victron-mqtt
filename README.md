@@ -1,8 +1,10 @@
 # Victron Venus MQTT Integration for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Home_Assistant-Marketplace-green.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0)
 [![Validate](https://github.com/tomer-w/ha-victron-mqtt/actions/workflows/validate.yaml/badge.svg)](https://github.com/tomer-w/ha-victron-mqtt/actions/workflows/validate.yaml)
+<!-- ha-marketplace:exclude-end -->
 
 A Home Assistant integration that connects to Victron Energy devices using MQTT, providing real-time monitoring of your Victron system including inverters, solar chargers, EV chargers, generators, and battery systems. Over 400 entities in total!!
 
@@ -24,6 +26,7 @@ A Home Assistant integration that connects to Victron Energy devices using MQTT,
 - 🌐 Multi-phase system support
 - All current supported entities are auto-documented [here](https://tomer-w.github.io/victron_mqtt/)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace Installation (Recommended, Home Assistant 2026.11 or newer)
@@ -40,6 +43,8 @@ Already using HACS? When you upgrade to Home Assistant 2026.11 or newer, the Mar
 
 ### HACS Installation (Home Assistant 2026.10 or older)
 
+Integration releases newer than 2026.12.1 need Home Assistant 2026.11.0 or newer. On Home Assistant 2026.10.x or older, install integration release 2026.12.1 or earlier.
+
 1. Make sure you have [HACS](https://hacs.xyz/docs/use/) installed.
 2. Open **HACS** from the Home Assistant sidebar.
 3. Search for "Victron MQTT" and open the integration's repository page.
@@ -47,6 +52,8 @@ Already using HACS? When you upgrade to Home Assistant 2026.11 or newer, the Mar
 5. Restart Home Assistant, then continue with [Configuration](#configuration).
 
 ### Manual Installation
+Integration releases newer than 2026.12.1 need Home Assistant 2026.11.0 or newer.
+
 1. Copy the `custom_components/victron-mqtt` folder to your Home Assistant's `custom_components` directory
 2. Restart Home Assistant
 
@@ -89,6 +96,7 @@ If you prefer not to use the Marketplace (or HACS on older Home Assistant versio
 This script will fetch the specified version of the integration directly from the repository and replace the existing files.
 
 Note: Restart Home Assistant manually if you did not use the `--restart` flag.
+<!-- ha-marketplace:exclude-end -->
 
 ## Migrating to Home Assistant's built-in Victron GX integration
 
